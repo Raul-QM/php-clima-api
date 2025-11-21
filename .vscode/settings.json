@@ -1,0 +1,5 @@
+{
+    "yaml.schemas": {
+        "kubernetes://schema/v1%40service": "file:///c%3A/Users/EliteBook/php-clima-k8s/k8s-deployment.yaml"
+    }
+}

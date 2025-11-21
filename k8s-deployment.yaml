@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-clima-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: php-clima
+  template:
+    metadata:
+      labels:
+        app: php-clima
+    spec:
+      containers:
+      - name: php-clima-container
+        image: php-clima-api:v1
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi" # Requiere 64 MB de memoria
+            cpu: "250m" # Requiere 250 milicores de CPU
+          limits:
+            memory: "128Mi" # Límite de 128 MB de memoria
+            cpu: "500m" # Límite de 500 milicores de CPU
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: php-clima-service
+spec:
+  type: NodePort
+  selector:
+    app: php-clima
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080
